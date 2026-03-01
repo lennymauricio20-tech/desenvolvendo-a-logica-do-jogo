@@ -1,0 +1,60 @@
+from pecas import Torre, Bispo, Rainha, Cavalo, Rei, Peao
+
+
+def dentro_do_tabuleiro(x, y):
+    return 1 <= x <= 8 and 1 <= y <= 8
+
+
+def criar_tabuleiro():
+    tabuleiro = []
+    for i in range(8):
+        linha = ["." for _ in range(8)]
+        tabuleiro.append(linha)
+    return tabuleiro
+
+
+def mostrar_tabuleiro(tabuleiro):
+    print("\nTabuleiro:")
+    for linha in tabuleiro:
+        print(" ".join(linha))
+    print()
+
+
+def escolher_peca(nome):
+    if nome.lower() == "torre":
+        return Torre("T")
+    elif nome.lower() == "bispo":
+        return Bispo("B")
+    elif nome.lower() == "rainha":
+        return Rainha("Q")
+    elif nome.lower() == "cavalo":
+        return Cavalo("C")
+    elif nome.lower() == "rei":
+        return Rei("R")
+    elif nome.lower() == "peao":
+        return Peao("P")
+    else:
+        return None
+
+
+if __name__ == "__main__":
+    tabuleiro = criar_tabuleiro()
+    mostrar_tabuleiro(tabuleiro)
+
+    nome_peca = input("Digite a peça (torre, bispo, rainha, cavalo, rei, peao): ")
+    peca = escolher_peca(nome_peca)
+
+    if peca is None:
+        print("Peça inválida!")
+    else:
+        x1 = int(input("Posição inicial X (1-8): "))
+        y1 = int(input("Posição inicial Y (1-8): "))
+        x2 = int(input("Posição final X (1-8): "))
+        y2 = int(input("Posição final Y (1-8): "))
+
+        if not (dentro_do_tabuleiro(x1, y1) and dentro_do_tabuleiro(x2, y2)):
+            print("Movimento fora do tabuleiro!")
+        elif peca.movimento_valido(x1, y1, x2, y2):
+            print("Movimento válido!")
+        else:
+            print("Movimento inválido!")
